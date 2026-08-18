@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amirah Automotive | POLC Business Management</title>
+<style>
+:root{
+  --yellow:#FFC107; --yellow2:#FFD54F; --red:#D62828; --red2:#9E1B1B;
+  --black:#111111; --dark:#1B1B1B; --cream:#FFF8E1; --white:#FFFFFF;
+  --muted:#6B6B6B; --green:#1B8A5A; --shadow:0 12px 35px rgba(0,0,0,.12);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:#F6F6F6;color:var(--black)}
+button{font:inherit}
+.hero{
+  min-height:330px;padding:34px 7%;display:flex;align-items:center;justify-content:space-between;
+  background:linear-gradient(135deg,var(--black) 0 62%,var(--red) 62% 82%,var(--yellow) 82%);
+  color:white;position:relative;overflow:hidden
+}
+.hero:after{content:"";position:absolute;width:330px;height:330px;border:35px solid rgba(255,193,7,.2);border-radius:50%;right:-100px;top:-100px}
+.brand{display:flex;gap:18px;align-items:center;z-index:1}
+.logo{width:92px;height:92px;border-radius:22px;background:var(--yellow);display:grid;place-items:center;box-shadow:0 10px 25px rgba(0,0,0,.25)}
+.logo svg{width:72px;height:72px}
+.hero h1{font-size:clamp(34px,5vw,60px);margin:0;letter-spacing:-2px}
+.hero p{font-size:18px;max-width:700px;color:#eee;margin:10px 0 0}
+.badge{display:inline-block;background:var(--yellow);color:#111;font-weight:800;padding:7px 12px;border-radius:999px;margin-bottom:10px}
+nav{position:sticky;top:0;z-index:20;background:#111;display:flex;gap:6px;padding:9px 5%;overflow:auto;border-bottom:4px solid var(--yellow)}
+nav button{border:0;background:#242424;color:white;padding:13px 18px;border-radius:10px;font-weight:800;cursor:pointer;white-space:nowrap}
+nav button.active,nav button:hover{background:var(--red)}
+main{max-width:1200px;margin:auto;padding:34px 5% 70px}
+.tab{display:none}.tab.active{display:block}
+.section-title{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:22px}
+h2{font-size:32px;margin:0}.lead{color:var(--muted);max-width:800px;line-height:1.65}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.card{background:white;border-radius:20px;padding:22px;box-shadow:var(--shadow);border-top:6px solid var(--yellow)}
+.card.red{border-top-color:var(--red)}
+.card h3{margin:8px 0;font-size:22px}.card p,.card li{line-height:1.65;color:#454545}
+.iconbox{width:58px;height:58px;border-radius:16px;background:var(--cream);display:grid;place-items:center}
+.iconbox svg{width:38px;height:38px}
+.tag{display:inline-block;padding:5px 9px;border-radius:8px;background:#111;color:white;font-size:12px;font-weight:800;margin:3px}
+.note{background:linear-gradient(120deg,#fff 0%,#fff8e1 100%);border-left:6px solid var(--red);padding:18px 20px;border-radius:12px;margin:20px 0;line-height:1.7}
+.example{background:#111;color:white;border-radius:15px;padding:17px;margin-top:14px}
+.example b{color:var(--yellow)}
+.visual{width:100%;height:190px;border-radius:18px;background:linear-gradient(135deg,#111,#333);display:grid;place-items:center;overflow:hidden;margin-bottom:15px}
+.visual svg{width:90%;height:90%}
+
+.journey-layout{display:grid;grid-template-columns:1.25fr .75fr;gap:24px}
+.workshop{position:relative;min-height:540px;background:linear-gradient(#303030,#171717);border-radius:26px;overflow:hidden;box-shadow:var(--shadow);border:4px solid var(--yellow)}
+.workshop .sign{position:absolute;left:25px;top:20px;background:var(--red);color:white;font-weight:900;padding:10px 16px;border-radius:8px;letter-spacing:1px}
+.car{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);width:62%;filter:drop-shadow(0 15px 15px rgba(0,0,0,.4))}
+.hotspot{position:absolute;width:46px;height:46px;border:4px solid white;background:var(--red);color:white;border-radius:50%;display:grid;place-items:center;font-weight:900;cursor:pointer;box-shadow:0 0 0 8px rgba(214,40,40,.2);animation:pulse 1.8s infinite}
+.hotspot:hover{background:var(--yellow);color:#111}
+.hs1{left:14%;top:29%}.hs2{right:16%;top:29%}.hs3{left:18%;bottom:19%}.hs4{right:18%;bottom:19%}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(214,40,40,.05)}}
+.info-panel{background:white;border-radius:22px;padding:25px;box-shadow:var(--shadow);min-height:540px}
+.info-panel .number{font-size:70px;font-weight:1000;color:var(--yellow);line-height:1}
+.step{display:flex;gap:12px;align-items:flex-start;margin:15px 0}.step span{background:var(--red);color:#fff;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:900;flex:0 0 auto}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:25px 0}
+.flow div{background:#111;color:#fff;border-radius:14px;padding:16px;text-align:center;font-weight:900}.flow div:nth-child(even){background:var(--red)}
+@media(max-width:800px){.hero{padding:28px 5%}.journey-layout{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr}.workshop{min-height:420px}}
+.sim-card{background:white;border-radius:24px;box-shadow:var(--shadow);padding:26px;max-width:900px;margin:auto}
+.progress{height:12px;background:#eee;border-radius:99px;overflow:hidden;margin:15px 0 25px}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--yellow));width:10%;transition:.3s}
+.scenario{font-size:24px;font-weight:900;line-height:1.35}.options{display:grid;gap:12px;margin-top:22px}.option{padding:17px;border:2px solid #ddd;background:white;border-radius:14px;text-align:left;cursor:pointer;transition:.2s}.option:hover{border-color:var(--red);transform:translateY(-2px)}.option.correct{border-color:var(--green);background:#e9f8f0}.option.wrong{border-color:var(--red);background:#fff0f0}.feedback{margin-top:18px;padding:18px;border-radius:14px;display:none;line-height:1.6}.feedback.show{display:block}.feedback.good{background:#e9f8f0;border-left:6px solid var(--green)}.feedback.bad{background:#fff0f0;border-left:6px solid var(--red)}
+.sim-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px}.btn{border:0;border-radius:12px;padding:13px 20px;font-weight:900;cursor:pointer}.btn.primary{background:var(--red);color:white}.btn.secondary{background:var(--yellow);color:#111}.btn:disabled{opacity:.4;cursor:not-allowed}
+.score{font-weight:900;font-size:18px}
+.final{display:none;text-align:center;padding:35px}.final h3{font-size:38px;margin:5px}
+.small{font-size:13px;color:var(--muted)}
+footer{background:#111;color:#fff;text-align:center;padding:25px;border-top:5px solid var(--yellow)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="brand">
+    <div class="logo" aria-label="Amirah Automotive logo">
+      <svg viewBox="0 0 100 100" fill="none">
+        <path d="M15 58h70l-5-22c-1-5-5-8-10-8H30c-5 0-9 3-10 8l-5 22Z" fill="#111"/>
+        <rect x="10" y="56" width="80" height="18" rx="7" fill="#D62828"/>
+        <circle cx="27" cy="76" r="10" fill="#111" stroke="#FFC107" stroke-width="5"/>
+        <circle cx="73" cy="76" r="10" fill="#111" stroke="#FFC107" stroke-width="5"/>
+        <path d="M33 42h34l-5-9H38l-5 9Z" fill="#FFC107"/>
+        <path d="M76 18c-5 0-9 4-9 9 0 2 .6 4 1.7 5.5L58 43l5 5 10.7-10.7A9 9 0 1 0 76 18Z" fill="#111"/>
+        <circle cx="76" cy="27" r="3" fill="#FFC107"/>
+      </svg>
+    </div>
+    <div>
+      <span class="badge">UNIT 2 • BUSINESS MANAGEMENT</span>
+      <h1>Amirah Automotive</h1>
+      <p>POLC Learning Hub — Planning • Organizing • Leading • Controlling</p>
+    </div>
+  </div>
+</header>
+
+<nav>
+  <button class="active" onclick="openTab('notes',this)">📚 POLC Notes</button>
+  <button onclick="openTab('journey',this)">🚗 Amirah Automotive Journey</button>
+  <button onclick="openTab('simulation',this)">🎮 CEO Simulation</button>
+</nav>
+
+<main>
+
+<section id="notes" class="tab active">
+  <div class="section-title">
+    <div><h2>POLC: The 4 Functions of Management</h2>
+    <p class="lead">As a manager, your job is not simply to “tell people what to do”. You must decide where the business is going, arrange resources, guide people, and check whether the business is achieving its targets.</p></div>
+  </div>
+
+  <div class="grid">
+    <article class="card">
+      <div class="visual">
+        <svg viewBox="0 0 500 220">
+          <rect x="0" y="0" width="500" height="220" fill="#202020"/>
+          <circle cx="115" cy="110" r="65" fill="#FFC107"/><path d="M115 65v45l32 20" stroke="#111" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <path d="M250 150h180" stroke="#D62828" stroke-width="12"/><path d="M270 150l40-50 35 25 55-75" stroke="#FFC107" stroke-width="10" fill="none"/>
+          <text x="250" y="190" fill="white" font-size="24" font-weight="bold">PLAN THE DESTINATION</text>
+        </svg>
+      </div>
+      <span class="tag">P</span><h3>Planning</h3>
+      <p><b>Meaning:</b> Deciding what the organisation wants to achieve and determining the actions, resources, timing and targets needed to achieve it.</p>
+      <ul>
+        <li>Set goals and targets.</li><li>Analyse the current situation.</li><li>Choose strategies and action plans.</li><li>Prepare budgets and timelines.</li>
+      </ul>
+      <div class="example"><b>Automotive example:</b> “We want RM80,000 monthly sales. We will promote tyre packages, target 20% more repeat customers and review sales every week.”</div>
+      <p><b>Manager asks:</b> What do we want? Why? By when? What resources are needed?</p>
+    </article>
+
+    <article class="card red">
+      <div class="visual">
+        <svg viewBox="0 0 500 220">
+          <rect width="500" height="220" fill="#202020"/>
+          <rect x="55" y="55" width="150" height="110" rx="14" fill="#FFC107"/>
+          <rect x="295" y="55" width="150" height="110" rx="14" fill="#D62828"/>
+          <path d="M205 110h90" stroke="white" stroke-width="12"/><path d="M270 90l25 20-25 20" fill="none" stroke="white" stroke-width="12"/>
+          <text x="78" y="118" font-size="22" font-weight="900" fill="#111">RESOURCES</text>
+          <text x="322" y="118" font-size="22" font-weight="900" fill="white">TEAM</text>
+        </svg>
+      </div>
+      <span class="tag">O</span><h3>Organizing</h3>
+      <p><b>Meaning:</b> Arranging people, tasks, equipment, information and money so that the plan can be executed efficiently.</p>
+      <ul>
+        <li>Divide work and responsibilities.</li><li>Assign authority.</li><li>Arrange resources.</li><li>Coordinate departments and workflow.</li>
+      </ul>
+      <div class="example"><b>Automotive example:</b> “Two technicians handle diagnostics, one handles tyres, one handles service. The service advisor manages customer updates and job cards.”</div>
+      <p><b>Manager asks:</b> Who does what? Who reports to whom? What resources are needed?</p>
+    </article>
+
+    <article class="card">
+      <div class="visual">
+        <svg viewBox="0 0 500 220">
+          <rect width="500" height="220" fill="#202020"/>
+          <circle cx="120" cy="105" r="42" fill="#FFC107"/>
+          <path d="M65 175c10-40 100-40 110 0" fill="#D62828"/>
+          <circle cx="250" cy="110" r="28" fill="#fff"/><circle cx="350" cy="110" r="28" fill="#fff"/><circle cx="430" cy="110" r="28" fill="#fff"/>
+          <path d="M150 105h72M278 110h42M378 110h25" stroke="#FFC107" stroke-width="10"/>
+          <text x="170" y="55" fill="white" font-size="24" font-weight="bold">LEAD THE TEAM</text>
+        </svg>
+      </div>
+      <span class="tag">L</span><h3>Leading</h3>
+      <p><b>Meaning:</b> Influencing, motivating and communicating with employees so they work toward organisational goals.</p>
+      <ul>
+        <li>Communicate expectations.</li><li>Motivate employees.</li><li>Resolve conflict.</li><li>Coach and develop staff.</li>
+      </ul>
+      <div class="example"><b>Automotive example:</b> A technician makes repeated mistakes. The manager does not simply punish him; the manager discusses the issue, identifies the cause, coaches him and sets a clear improvement target.</div>
+      <p><b>Manager asks:</b> How do I motivate them? What support do they need? How should I communicate?</p>
+    </article>
+
+    <article class="card red">
+      <div class="visual">
+        <svg viewBox="0 0 500 220">
+          <rect width="500" height="220" fill="#202020"/>
+          <rect x="65" y="55" width="370" height="110" rx="18" fill="#FFC107"/>
+          <path d="M105 135l70-45 65 25 70-55 70 30" stroke="#111" stroke-width="10" fill="none"/>
+          <circle cx="105" cy="135" r="8" fill="#D62828"/><circle cx="175" cy="90" r="8" fill="#D62828"/><circle cx="240" cy="115" r="8" fill="#D62828"/><circle cx="310" cy="60" r="8" fill="#D62828"/><circle cx="380" cy="90" r="8" fill="#D62828"/>
+          <text x="155" y="190" fill="white" font-size="22" font-weight="bold">CHECK • COMPARE • CORRECT</text>
+        </svg>
+      </div>
+      <span class="tag">C</span><h3>Controlling</h3>
+      <p><b>Meaning:</b> Measuring actual performance, comparing it with standards or targets, identifying deviations and taking corrective action.</p>
+      <ul>
+        <li>Set performance standards.</li><li>Measure actual results.</li><li>Compare results with targets.</li><li>Take corrective action.</li>
+      </ul>
+      <div class="example"><b>Automotive example:</b> Target = 95% on-time delivery. Actual = 82%. The manager investigates delays, changes the workflow and monitors the next week's result.</div>
+      <p><b>Manager asks:</b> Are we achieving the target? What went wrong? What should we correct?</p>
+    </article>
+  </div>
+
+  <div class="note"><b>Remember the management cycle:</b> Planning sets the direction → Organizing prepares the resources and structure → Leading gets people moving → Controlling checks the results. The control findings can then be used for the next planning cycle.</div>
+
+  <div class="flow">
+    <div>1️⃣ PLAN<br><small>Where are we going?</small></div>
+    <div>2️⃣ ORGANIZE<br><small>Who & what do we need?</small></div>
+    <div>3️⃣ LEAD<br><small>How do we move people?</small></div>
+    <div>4️⃣ CONTROL<br><small>Did we achieve it?</small></div>
+  </div>
+</section>
+
+<section id="journey" class="tab">
+  <div class="section-title">
+    <div><h2>🚗 Amirah Automotive Journey</h2>
+    <p class="lead">You are the CEO of Amirah Automotive. Click the four red hotspots around the workshop to discover how POLC is applied in a real company.</p></div>
+  </div>
+  <div class="journey-layout">
+    <div class="workshop">
+      <div class="sign">AMIRAH AUTOMOTIVE • SERVICE CENTRE</div>
+      <svg class="car" viewBox="0 0 600 300">
+        <path d="M90 190h420c28 0 40-20 25-42l-35-48c-9-12-22-18-37-18H245l-65 66H110c-24 0-38 15-38 34 0 6 7 8 18 8Z" fill="#D62828"/>
+        <path d="M244 82h210c10 0 19 4 26 13l22 30H190l54-43Z" fill="#FFC107"/>
+        <path d="M250 92l-35 33h88V92h-53ZM320 92v33h91l-21-33h-70Z" fill="#111"/>
+        <circle cx="170" cy="198" r="40" fill="#111" stroke="#FFC107" stroke-width="13"/>
+        <circle cx="440" cy="198" r="40" fill="#111" stroke="#FFC107" stroke-width="13"/>
+        <rect x="108" y="155" width="95" height="14" rx="7" fill="#FFC107"/>
+        <rect x="405" y="155" width="95" height="14" rx="7" fill="#FFC107"/>
+        <path d="M275 165h110" stroke="#111" stroke-width="12"/>
+      </svg>
+      <button class="hotspot hs1" onclick="showHotspot('P')">P</button>
+      <button class="hotspot hs2" onclick="showHotspot('O')">O</button>
+      <button class="hotspot hs3" onclick="showHotspot('L')">L</button>
+      <button class="hotspot hs4" onclick="showHotspot('C')">C</button>
+    </div>
+    <div class="info-panel" id="hotspotInfo">
+      <div class="number">P</div>
+      <h2>Planning</h2>
+      <p class="lead">Click a hotspot to explore the CEO's decision at each stage.</p>
+      <div class="step"><span>1</span><div><b>Set the business goal</b><br>Example: Increase monthly service revenue from RM60,000 to RM80,000.</div></div>
+      <div class="step"><span>2</span><div><b>Choose the strategy</b><br>Launch service packages, promote tyre alignment and target repeat customers.</div></div>
+      <div class="step"><span>3</span><div><b>Set the timeline</b><br>Target achievement within 3 months, with weekly monitoring.</div></div>
+      <div class="example"><b>CEO mindset:</b> “Before I ask my team to work harder, I need to know exactly what result we are trying to achieve.”</div>
+    </div>
+  </div>
+</section>
+
+<section id="simulation" class="tab">
+  <div class="section-title">
+    <div><h2>🎮 CEO Simulation: Run the Workshop</h2>
+    <p class="lead">You are now the CEO of Amirah Automotive. Each problem has four possible management decisions. Choose the option that best demonstrates POLC.</p></div>
+  </div>
+
+  <div class="sim-card" id="game">
+    <div style="display:flex;justify-content:space-between;gap:10px">
+      <b id="qnum">Question 1 of 10</b><span class="score" id="score">Score: 0</span>
+    </div>
+    <div class="progress"><i id="bar"></i></div>
+    <div class="scenario" id="scenario"></div>
+    <div class="options" id="options"></div>
+    <div class="feedback" id="feedback"></div>
+    <div class="sim-actions">
+      <span class="small" id="skill">POLC</span>
+      <button class="btn primary" id="next" onclick="nextQuestion()" disabled>Next Problem →</button>
+    </div>
+  </div>
+
+  <div class="final" id="final">
+    <div class="card" style="border-top-color:var(--red)">
+      <h3 id="finalTitle"></h3>
+      <p id="finalText" class="lead" style="margin:auto"></p>
+      <button class="btn secondary" onclick="restartGame()">↻ Restart Simulation</button>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <b>AMIRAH AUTOMOTIVE</b> • Unit 2: Business Management • Principle of Management (POLC)
+</footer>
+
+<script>
+function openTab(id,btn){
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+  btn.classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+const hotspotData={
+ P:{title:'P — Planning',num:'P',text:'Planning means deciding what Amirah Automotive wants to achieve and how it will get there.',
+ steps:['Set a measurable target: RM80,000 monthly sales.','Select strategies: service packages, tyre promotions and repeat-customer campaigns.','Prepare a timeline, budget and responsibilities.'],quote:'CEO question: “Where do we want the business to be?”'},
+ O:{title:'O — Organizing',num:'O',text:'Organizing turns the plan into a workable structure by arranging people, jobs, equipment and information.',
+ steps:['Assign technicians according to skills.','Create a clear workflow from booking → diagnosis → repair → quality check → payment.','Ensure tools, spare parts and job cards are available.'],quote:'CEO question: “Who does what, and what resources do they need?”'},
+ L:{title:'L — Leading',num:'L',text:'Leading is about influencing people through communication, motivation, coaching and example.',
+ steps:['Brief the team clearly before the busy period.','Recognise good performance and coach mistakes.','Resolve conflict quickly and professionally.'],quote:'CEO question: “How can I get the team to perform willingly and confidently?”'},
+ C:{title:'C — Controlling',num:'C',text:'Controlling checks whether actual performance matches the target and triggers corrective action when it does not.',
+ steps:['Measure KPIs such as sales, customer complaints and turnaround time.','Compare actual performance with standards.','Correct the process and monitor the next result.'],quote:'CEO question: “Are we achieving what we planned?”'}
+};
+function showHotspot(k){
+ const d=hotspotData[k];
+ document.getElementById('hotspotInfo').innerHTML=`<div class="number">${d.num}</div><h2>${d.title}</h2><p class="lead">${d.text}</p>${d.steps.map((s,i)=>`<div class="step"><span>${i+1}</span><div>${s}</div></div>`).join('')}<div class="example"><b>${d.quote}</b></div>`;
+}
+
+const questions=[
+ {skill:'PLANNING',q:'Monday morning: bookings are expected to increase by 30% next month, but the workshop has no action plan yet. What should you do FIRST?',a:['Tell technicians to work faster.','Set a target, forecast demand and prepare a staffing/action plan.','Buy the most expensive tools available.','Wait until the increase actually happens.'],correct:1,why:'This is Planning: define the target, analyse expected demand and prepare actions before execution.'},
+ {skill:'ORGANIZING',q:'Three technicians are doing the same type of job while urgent diagnostic work is waiting. What is the best management action?',a:['Let everyone continue doing whatever they prefer.','Assign roles according to skills and create a clear job workflow.','Close the workshop for the day.','Ask customers to diagnose their own cars.'],correct:1,why:'This is Organizing: work and resources must be allocated so the workflow is efficient.'},
+ {skill:'LEADING',q:'A technician has become demotivated after receiving several customer complaints. What should the CEO do?',a:['Publicly criticise the technician.','Ignore the problem.','Discuss the issue privately, coach the technician and agree on an improvement plan.','Immediately remove the technician without investigation.'],correct:2,why:'This is Leading: communication, coaching and motivation help employees improve.'},
+ {skill:'CONTROLLING',q:'The target is 95% on-time vehicle delivery, but this month the actual result is only 82%. What should you do?',a:['Pretend the target was never set.','Measure the causes of delay, compare with the standard and take corrective action.','Increase the target to 100% immediately.','Blame the receptionist.'],correct:1,why:'This is Controlling: compare actual performance with the standard, identify deviations and correct them.'},
+ {skill:'PLANNING',q:'You want to introduce a new RM199 car service package. Which decision best demonstrates Planning?',a:['Launch it immediately without checking costs.','Set the objective, calculate costs, identify the target customer and prepare a launch plan.','Ask customers to choose the price.','Tell technicians to advertise it personally.'],correct:1,why:'Planning comes before execution: objectives, cost, target market and actions should be decided first.'},
+ {skill:'ORGANIZING',q:'A new workshop opens and employees are unsure who handles customer complaints, spare parts and quality checks. What is needed?',a:['A clearer division of duties and reporting responsibilities.','More motivational posters.','A higher sales target only.','No changes; they will figure it out.'],correct:0,why:'Organizing creates clarity about responsibilities, authority and workflow.'},
+ {skill:'LEADING',q:'Two technicians are arguing and their conflict is affecting teamwork. What is the best response?',a:['Choose a side immediately.','Bring both together, listen to the issue, clarify expectations and agree on a solution.','Ignore the conflict.','Punish both without hearing them.'],correct:1,why:'Leading includes communication and conflict management so people can work toward the same goal.'},
+ {skill:'CONTROLLING',q:'Customer complaints about incomplete repairs increased from 3 to 12 this month. What should the CEO do?',a:['Delete the complaint records.','Investigate the pattern, compare it with the quality standard and improve the process.','Tell customers not to complain.','Stop measuring complaints.'],correct:1,why:'The CEO is using performance information to identify a deviation and correct the process.'},
+ {skill:'ORGANIZING',q:'The workshop keeps running out of fast-moving engine oil. Which action best reflects Organizing?',a:['Hope suppliers deliver faster.','Set an inventory responsibility, reorder level and purchasing workflow.','Blame customers.','Increase the service price immediately.'],correct:1,why:'Organizing includes arranging resources, responsibilities and processes so operations run smoothly.'},
+ {skill:'CONTROLLING',q:'Your monthly sales target is RM80,000, but actual sales are RM68,000. Which is the strongest management response?',a:['Say the target was unrealistic and stop measuring.','Compare actual sales with the target, identify the gap and implement corrective actions.','Fire the whole team immediately.','Increase next month’s target to RM100,000 without analysis.'],correct:1,why:'Controlling means measuring, comparing, diagnosing the gap and taking corrective action.'}
+];
+
+let idx=0,score=0,answered=false;
+function renderQuestion(){
+ answered=false;
+ const d=questions[idx];
+ document.getElementById('qnum').textContent=`Question ${idx+1} of ${questions.length}`;
+ document.getElementById('score').textContent=`Score: ${score}`;
+ document.getElementById('bar').style.width=`${((idx)/questions.length)*100}%`;
+ document.getElementById('skill').textContent=d.skill;
+ document.getElementById('scenario').textContent=d.q;
+ const box=document.getElementById('options'); box.innerHTML='';
+ d.a.forEach((opt,i)=>{
+   const b=document.createElement('button'); b.className='option'; b.textContent=String.fromCharCode(65+i)+'. '+opt;
+   b.onclick=()=>answer(i,b); box.appendChild(b);
+ });
+ const f=document.getElementById('feedback'); f.className='feedback'; f.innerHTML='';
+ document.getElementById('next').disabled=true;
+ document.getElementById('next').textContent=idx===questions.length-1?'Finish Simulation →':'Next Problem →';
+}
+function answer(choice,btn){
+ if(answered)return; answered=true;
+ const d=questions[idx], all=document.querySelectorAll('.option');
+ all.forEach((b,i)=>{b.disabled=true;if(i===d.correct)b.classList.add('correct')});
+ const f=document.getElementById('feedback');
+ if(choice===d.correct){score++;btn.classList.add('correct');f.className='feedback good show';f.innerHTML='<b>✅ Excellent CEO decision!</b><br>'+d.why;}
+ else{btn.classList.add('wrong');f.className='feedback bad show';f.innerHTML='<b>❌ Not the best choice.</b><br>'+d.why;}
+ document.getElementById('score').textContent=`Score: ${score}`;
+ document.getElementById('bar').style.width=`${((idx+1)/questions.length)*100}%`;
+ document.getElementById('next').disabled=false;
+}
+function nextQuestion(){
+ if(idx<questions.length-1){idx++;renderQuestion()}
+ else{
+   document.getElementById('game').style.display='none';
+   const final=document.getElementById('final'); final.style.display='block';
+   const pct=score/questions.length*100;
+   let title=pct>=80?'🏆 Outstanding CEO!':pct>=60?'👏 Good Management Thinking!':'🔧 Keep Training Your CEO Skills!';
+   document.getElementById('finalTitle').textContent=title;
+   document.getElementById('finalText').textContent=`You scored ${score}/10 (${pct}%). Remember: effective managers cycle through Planning, Organizing, Leading and Controlling — not just one function.`;
+ }
+}
+function restartGame(){idx=0;score=0;document.getElementById('game').style.display='block';document.getElementById('final').style.display='none';renderQuestion()}
+renderQuestion();
+</script>
+</body>
+</html>
